@@ -1,0 +1,23 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hospital-1",
+      "description": "Modern hospital building",
+      "imageUrl": "https://picsum.photos/seed/hosp1/800/600",
+      "imageHint": "hospital building"
+    },
+    {
+      "id": "cardiology",
+      "description": "Heart health checkup",
+      "imageUrl": "https://picsum.photos/seed/cardio/400/300",
+      "imageHint": "cardiology heart"
+    },
+    {
+      "id": "emergency",
+      "description": "Emergency room entrance",
+      "imageUrl": "https://picsum.photos/seed/er/400/300",
+      "imageHint": "emergency room"
+    }
+  ]
+}

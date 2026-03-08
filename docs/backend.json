@@ -1,0 +1,106 @@
+
+{
+  "entities": {
+    "Hospital": {
+      "title": "Hospital",
+      "description": "Represents a medical hospital facility.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "location": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "overallRating": { "type": "number" },
+        "isMajorCenter": { "type": "boolean" },
+        "generalCapabilityScore": { "type": "number" },
+        "simulatedWaitTimeMinutes": { "type": "number" },
+        "googleMapsUrl": { "type": "string", "format": "uri" }
+      },
+      "required": ["id", "name", "location"]
+    },
+    "TreatmentCategory": {
+      "title": "Treatment Category",
+      "description": "A medical category representing either a broad specialty (e.g., Cardiology) or a granular sub-specialty (e.g., Hand Surgery).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "parentId": { "type": "string", "description": "Reference to the parent TreatmentCategory.id (null for broad specialties)." },
+        "description": { "type": "string" },
+        "showOnHomepage": { "type": "boolean" },
+        "clickCount": { "type": "number" }
+      },
+      "required": ["id", "name"]
+    },
+    "ConditionKeyword": {
+      "title": "ConditionKeyword",
+      "description": "Search aliases mapping terms (Conditions/Body Parts) to treatment categories.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "term": { "type": "string" },
+        "categoryId": { "type": "string", "description": "Foreign Key -> TreatmentCategory.id" }
+      },
+      "required": ["id", "term", "categoryId"]
+    },
+    "HospitalCategoryPerformance": {
+      "title": "HospitalCategoryPerformance",
+      "description": "Suitability scores (the link) ranking hospitals for specific treatment categories.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "hospitalId": { "type": "string", "description": "Foreign Key -> Hospital.id" },
+        "categoryId": { "type": "string", "description": "Foreign Key -> TreatmentCategory.id" },
+        "score": { "type": "number" },
+        "reasoning": { "type": "string" }
+      },
+      "required": ["id", "hospitalId", "categoryId", "score"]
+    },
+    "UnresolvedSearch": {
+      "title": "UnresolvedSearch",
+      "description": "Captured search queries that did not yield a specific mapping.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "queryText": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "count": { "type": "number" }
+      },
+      "required": ["id", "queryText"]
+    }
+  },
+  "auth": {
+    "providers": ["password", "anonymous"]
+  },
+  "firestore": {
+    "/hospitals/{hospitalId}": {
+      "schema": { "$ref": "#/backend/entities/Hospital" },
+      "description": "Collection of hospital facilities."
+    },
+    "/treatment_categories/{categoryId}": {
+      "schema": { "$ref": "#/backend/entities/TreatmentCategory" },
+      "description": "Unified table for specialties and sub-specialties."
+    },
+    "/condition_keywords/{keywordId}": {
+      "schema": { "$ref": "#/backend/entities/ConditionKeyword" },
+      "description": "Search aliases for clinical categorization."
+    },
+    "/hospital_category_performance/{performanceId}": {
+      "schema": { "$ref": "#/backend/entities/HospitalCategoryPerformance" },
+      "description": "Relational performance mapping for hospital rankings."
+    },
+    "/unresolved_searches/{unresolvedId}": {
+      "schema": { "$ref": "#/backend/entities/UnresolvedSearch" },
+      "description": "Log of unknown symptoms for admin review."
+    },
+    "/roles_admin/{adminUid}": {
+      "description": "Admin access control list.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "uid": { "type": "string" }
+        }
+      }
+    }
+  }
+}

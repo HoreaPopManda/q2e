@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Hospital {
+  id                       String   @id @default(cuid())
+  name                     String
+  phoneNumber              String   @default("")
+  location                 String
+  overallRating            Float    @default(3.5)
+  simulatedWaitTimeMinutes Int      @default(30)
+  isMajorCenter            Boolean  @default(false)
+  googleMapsUrl            String   @default("")
+  createdAt                DateTime @default(now())
+  performances             HospitalCategoryPerformance[]
+}
+
+model TreatmentCategory {
+  id             String   @id
+  name           String
+  parentId       String?
+  parent         TreatmentCategory?  @relation("SubCategories", fields: [parentId], references: [id])
+  children       TreatmentCategory[] @relation("SubCategories")
+  showOnHomepage Boolean  @default(false)
+  clickCount     Int      @default(0)
+  performances   HospitalCategoryPerformance[]
+  keywords       ConditionKeyword[]
+}
+
+model ConditionKeyword {
+  id         String            @id @default(cuid())
+  term       String            @unique
+  categoryId String
+  category   TreatmentCategory @relation(fields: [categoryId], references: [id])
+}
+
+model HospitalCategoryPerformance {
+  id         String            @id @default(cuid())
+  hospitalId String
+  categoryId String
+  score      Int
+  reasoning  String            @default("")
+  hospital   Hospital          @relation(fields: [hospitalId], references: [id], onDelete: Cascade)
+  category   TreatmentCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@unique([hospitalId, categoryId])
+}
+
+model UnresolvedSearch {
+  id        String   @id @default(cuid())
+  queryText String
+  timestamp DateTime @default(now())
+  count     Int      @default(1)
+}

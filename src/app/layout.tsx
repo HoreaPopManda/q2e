@@ -1,0 +1,38 @@
+
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import "./globals.css";
+import { SafetyBanner } from "@/components/SafetyBanner";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { Toaster } from "@/components/ui/toaster";
+
+export const metadata: Metadata = {
+  title: "quick2emergency | Emergency Hospital Finder",
+  description: "Find the most suitable emergency hospital for your specific medical condition instantly.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+      </head>
+      <body className="font-body antialiased min-h-screen flex flex-col bg-background selection:bg-primary/20 selection:text-primary">
+        <SafetyBanner />
+        <Header />
+        <main className="flex-grow flex flex-col">
+          {children}
+        </main>
+        <Footer />
+        <Toaster />
+      </body>
+    </html>
+  );
+}
